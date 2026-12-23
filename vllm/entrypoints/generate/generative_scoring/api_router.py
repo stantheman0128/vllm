@@ -16,11 +16,8 @@ from vllm.entrypoints.serve.utils.api_utils import (
     validate_json_request,
     with_cancellation,
 )
-from vllm.logger import init_logger
 
 router = APIRouter()
-
-logger = init_logger(__name__)
 
 
 def generative_scoring(request: Request) -> ServingGenerativeScoring | None:
@@ -32,6 +29,7 @@ def generative_scoring(request: Request) -> ServingGenerativeScoring | None:
     dependencies=[Depends(validate_json_request)],
     responses={
         HTTPStatus.BAD_REQUEST.value: {"model": ErrorResponse},
+        HTTPStatus.NOT_FOUND.value: {"model": ErrorResponse},
         HTTPStatus.INTERNAL_SERVER_ERROR.value: {"model": ErrorResponse},
     },
 )
