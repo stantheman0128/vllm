@@ -420,6 +420,7 @@ def test_streaming_split_markers_do_not_leak():
     [
         _response("answer"),
         "answer" + RESPONSE_CLOSE,
+        f"answer{CLOSE}message{SEP}",
         _response("answer")
         + _tools(
             _call(
@@ -455,6 +456,7 @@ def test_streaming_split_markers_do_not_leak():
     ids=[
         "response-only",
         "consumed-response-prefix",
+        "message-close-only",
         "parallel",
         "spaced-tools",
         "spaced-close",
