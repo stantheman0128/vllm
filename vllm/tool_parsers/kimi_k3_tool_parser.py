@@ -27,8 +27,9 @@ encode side (`&` -> `&amp;`, `"` -> `&quot;`), so `_attrs` reverses
 them on decode (`&quot;` before `&amp;` -- reverse of encode order).
 
 Known limitation: because string argument and response bodies are emitted raw,
-a value that literally contains `<|close|>argument<|sep|>` or
-`<|close|>response<|sep|>` is indistinguishable from a real closing marker.
+a value that literally contains `<|close|>argument<|sep|>`,
+`<|close|>response<|sep|>` or `<|close|>message<|sep|>` is indistinguishable
+from a real closing marker.
 """
 
 import json

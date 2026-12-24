@@ -471,6 +471,7 @@ def test_streaming_call_boundaries(output, chunk_size):
     expected = KimiK3ToolParser(_dummy_tokenizer()).extract_tool_calls(output, request)
     messages = _stream(KimiK3ToolParser(_dummy_tokenizer()), output, chunk_size)
 
+    assert expected.content == "answer"
     assert "".join(message.content or "" for message in messages) == "answer"
     assert _streamed_functions(messages) == [
         {"name": call.function.name, "arguments": call.function.arguments}
